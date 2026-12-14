@@ -45,6 +45,7 @@ class _LoadingScreenState extends State<LoadingScreen>
     final assets = [
       'assets/imageprofile.png',
       'assets/images/waslni/app-showcase-mockup.png',
+      'assets/images/Testers/tester_exchange_showcase.png',
       'assets/images/Khadamaty_images/1.png',
       'assets/images/hcc_demo/1.png',
       'assets/images/Rozewailimages/unnamed.webp',

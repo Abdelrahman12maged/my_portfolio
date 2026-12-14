@@ -29,6 +29,22 @@ class ProjectsSection extends StatelessWidget {
       'category': 'Flagship Transportation',
     },
     {
+      'title': 'Tester Exchange',
+      'description':
+          'Platform helping Android & Flutter developers pass Google Play\'s 12-tester / 14-day closed testing requirement. Features 30s real usage verification, device-bound anti-cheat, auto seat replacement, and one-click Play Console summary.',
+      'technologies': [
+        'Flutter',
+        'Firebase',
+        'Bloc/Cubit',
+        'Cloudflare Workers',
+        'Clean Architecture',
+      ],
+      'coverImage': 'assets/images/Testers/tester_exchange_showcase.png',
+      'githubUrl':
+          'https://play.google.com/store/apps/details?id=com.testerexchange.app',
+      'category': 'Google Play · DevTools',
+    },
+    {
       'title': 'Khadmaty',
       'description':
           'Full-stack marketplace connecting customers with verified local service providers. Clean Architecture with 3-layer separation, Repository Pattern, Dependency Injection using GetIt, and dual service types with Arabic/English localization.',
