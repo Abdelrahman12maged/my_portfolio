@@ -26,7 +26,7 @@ class PortfolioNavigationBar extends StatelessWidget {
     'Contact',
   ];
 
-  static const List<IconData> _navIcons = [
+  static const List<FaIconData> _navIcons = [
     FontAwesomeIcons.house,
     FontAwesomeIcons.code,
     FontAwesomeIcons.briefcase,
@@ -243,7 +243,7 @@ class PortfolioNavigationBar extends StatelessWidget {
 
 class _DesktopNavItem extends StatefulWidget {
   final String label;
-  final IconData icon;
+  final FaIconData icon;
   final bool isActive;
   final VoidCallback onTap;
 
@@ -324,7 +324,7 @@ class _DesktopNavItemState extends State<_DesktopNavItem> {
 
 class _NavActionButton extends StatefulWidget {
   final String label;
-  final IconData icon;
+  final FaIconData icon;
   final VoidCallback onPressed;
 
   const _NavActionButton({
@@ -405,7 +405,7 @@ class MobileDrawer extends StatelessWidget {
     'Contact',
   ];
 
-  static const List<IconData> _navIcons = [
+  static const List<FaIconData> _navIcons = [
     FontAwesomeIcons.house,
     FontAwesomeIcons.code,
     FontAwesomeIcons.briefcase,
@@ -563,7 +563,7 @@ class MobileDrawer extends StatelessWidget {
     );
   }
 
-  Widget _drawerSocialIcon(IconData icon, String url) {
+  Widget _drawerSocialIcon(FaIconData icon, String url) {
     return InkWell(
       onTap: () async {
         final uri = Uri.parse(url);

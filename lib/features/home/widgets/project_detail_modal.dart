@@ -360,7 +360,7 @@ class _ProjectDetailModalState extends State<ProjectDetailModal> {
 }
 
 class _NavigationButton extends StatefulWidget {
-  final IconData icon;
+  final FaIconData icon;
   final VoidCallback? onPressed;
 
   const _NavigationButton({required this.icon, this.onPressed});

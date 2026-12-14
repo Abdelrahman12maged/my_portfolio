@@ -287,7 +287,7 @@ class _SkillCategoryCardState extends State<_SkillCategoryCard> {
               children: widget.skills.map((skill) {
                 return _SkillChip(
                   name: skill['name'] as String,
-                  icon: skill['icon'] as IconData,
+                  icon: skill['icon'] as FaIconData,
                   accentColor: accent,
                   isHovered: _isHovered,
                 );
@@ -299,7 +299,7 @@ class _SkillCategoryCardState extends State<_SkillCategoryCard> {
     );
   }
 
-  IconData _getCategoryIcon(String category) {
+  FaIconData _getCategoryIcon(String category) {
     switch (category) {
       case 'Mobile Development':
         return FontAwesomeIcons.mobileScreen;
@@ -319,7 +319,7 @@ class _SkillCategoryCardState extends State<_SkillCategoryCard> {
 
 class _SkillChip extends StatelessWidget {
   final String name;
-  final IconData icon;
+  final FaIconData icon;
   final Color accentColor;
   final bool isHovered;
 

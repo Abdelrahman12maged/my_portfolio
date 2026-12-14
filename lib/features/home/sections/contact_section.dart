@@ -193,7 +193,7 @@ class ContactSection extends StatelessWidget {
 }
 
 class _ContactItemData {
-  final IconData icon;
+  final FaIconData icon;
   final String title;
   final String value;
   final String url;

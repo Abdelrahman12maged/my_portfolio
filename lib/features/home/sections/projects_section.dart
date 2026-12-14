@@ -441,7 +441,7 @@ class _WaslniSpotlightCardState extends State<_WaslniSpotlightCard> {
     );
   }
 
-  Widget _buildHighlightItem(IconData icon, String title, String subtitle) {
+  Widget _buildHighlightItem(FaIconData icon, String title, String subtitle) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

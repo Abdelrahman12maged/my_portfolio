@@ -392,7 +392,7 @@ class _HeroSectionState extends State<HeroSection>
             ),
           ),
           child: FaIcon(
-            item['icon'] as IconData,
+            item['icon'] as FaIconData,
             color: AppColors.primary,
             size: 20,
           ),
@@ -496,7 +496,7 @@ class _RoleRotatorState extends State<_RoleRotator> {
 
 class _GlowingCtaButton extends StatefulWidget {
   final String label;
-  final IconData icon;
+  final FaIconData icon;
   final VoidCallback onPressed;
 
   const _GlowingCtaButton({
@@ -566,7 +566,7 @@ class _GlowingCtaButtonState extends State<_GlowingCtaButton> {
 
 class _OutlineCtaButton extends StatefulWidget {
   final String label;
-  final IconData icon;
+  final FaIconData icon;
   final VoidCallback onPressed;
 
   const _OutlineCtaButton({
@@ -632,7 +632,7 @@ class _OutlineCtaButtonState extends State<_OutlineCtaButton> {
 }
 
 class _HeroSocialIcon extends StatefulWidget {
-  final IconData icon;
+  final FaIconData icon;
   final String tooltip;
   final String url;
 
