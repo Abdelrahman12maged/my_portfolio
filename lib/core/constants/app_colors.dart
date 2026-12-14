@@ -1,102 +1,96 @@
 import 'package:flutter/material.dart';
 
-/// App color constants with ultra-modern Midnight & Electric Cyan palette
+/// App color constants with calm, editorial Warm Alabaster & Forest Sage palette
 class AppColors {
-  // Primary Colors (Electric Cyan / Flutter Blue)
-  static const Color primary = Color(0xFF00D2FF);
-  static const Color primaryDark = Color(0xFF0284C7);
-  static const Color primaryLight = Color(0xFF38BDF8);
+  // Primary Colors (Deep Forest Sage)
+  static const Color primary = Color(0xFF1F4E43);
+  static const Color primaryDark = Color(0xFF163830);
+  static const Color primaryLight = Color(0xFF2E6B5C);
 
-  // Accent Colors
-  static const Color accentIndigo = Color(0xFF6366F1);
-  static const Color accentViolet = Color(0xFF8B5CF6);
-  static const Color accentEmerald = Color(0xFF10B981);
-  static const Color accentAmber = Color(0xFFF59E0B);
-  static const Color accentPink = Color(0xFFEC4899);
+  // Accent Colors (Muted editorial tones)
+  static const Color accentIndigo = Color(0xFF3B5B8C);
+  static const Color accentViolet = Color(0xFF6B5B8C);
+  static const Color accentEmerald = Color(0xFF15803D);
+  static const Color accentAmber = Color(0xFFB45309);
+  static const Color accentPink = Color(0xFF9D4E63);
 
-  // Background Colors (Deep Cosmic Slate & Midnight Navy)
-  static const Color background = Color(0xFF070B14);
-  static const Color backgroundAlt = Color(0xFF0B1120);
-  static const Color surface = Color(0xFF0F172A);
-  static const Color surfaceLight = Color(0xFF162033);
-  static const Color surfaceCard = Color(0xFF131D31);
+  // Background Colors (Calm Warm Stone & Soft Ivory Cards - zero glare)
+  static const Color background = Color(0xFFECEAE4);
+  static const Color backgroundAlt = Color(0xFFE3E0D8);
+  static const Color surface = Color(0xFFF8F7F3);
+  static const Color surfaceLight = Color(0xFFE6E3DC);
+  static const Color surfaceCard = Color(0xFFF8F7F3);
 
-  // Text Colors
-  static const Color textPrimary = Color(0xFFF8FAFC);
-  static const Color textSecondary = Color(0xFF94A3B8);
-  static const Color textTertiary = Color(0xFF64748B);
+  // Text Colors (Rich, high-contrast Charcoal Ink & Slate)
+  static const Color textPrimary = Color(0xFF111827);
+  static const Color textSecondary = Color(0xFF374151);
+  static const Color textTertiary = Color(0xFF4B5563);
 
-  // Glassmorphism Colors (using withValues to eliminate precision loss & warnings)
-  static Color get glassSurface => Colors.white.withValues(alpha: 0.04);
-  static Color get glassBorder => Colors.white.withValues(alpha: 0.08);
-  static Color get glassHighlight => primary.withValues(alpha: 0.12);
-  static Color get glassBorderHover => primary.withValues(alpha: 0.4);
+  // Border & Surface Helpers
+  static Color get glassSurface => surface;
+  static const Color glassBorder = Color(0xFFD6D3CB);
+  static Color get glassHighlight => primary.withValues(alpha: 0.08);
+  static Color get glassBorderHover => primary.withValues(alpha: 0.45);
 
-  // Gradients
+  // Gradients (Subtle, restrained)
   static const LinearGradient primaryGradient = LinearGradient(
-    colors: [Color(0xFF00D2FF), Color(0xFF6366F1)],
+    colors: [Color(0xFF1F4E43), Color(0xFF2E6B5C)],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );
 
   static const LinearGradient heroTextGradient = LinearGradient(
-    colors: [Color(0xFFFFFFFF), Color(0xFF00D2FF), Color(0xFF818CF8)],
+    colors: [Color(0xFF18181B), Color(0xFF27272A)],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );
 
   static const LinearGradient accentGradient = LinearGradient(
-    colors: [Color(0xFF6366F1), Color(0xFF8B5CF6)],
+    colors: [Color(0xFF1F4E43), Color(0xFF3B5B8C)],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );
 
   static const LinearGradient emeraldGradient = LinearGradient(
-    colors: [Color(0xFF10B981), Color(0xFF06B6D4)],
+    colors: [Color(0xFF15803D), Color(0xFF1F4E43)],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );
 
-  static LinearGradient get glassGradient => LinearGradient(
-    colors: [
-      Colors.white.withValues(alpha: 0.07),
-      Colors.white.withValues(alpha: 0.02),
-    ],
-    begin: Alignment.topLeft,
-    end: Alignment.bottomRight,
-  );
+  static LinearGradient get glassGradient => const LinearGradient(
+        colors: [Color(0xFFFFFFFF), Color(0xFFFAF9F6)],
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+      );
 
-  static LinearGradient get cardDarkGradient => LinearGradient(
-    colors: [
-      const Color(0xFF162033).withValues(alpha: 0.9),
-      const Color(0xFF0F172A).withValues(alpha: 0.95),
-    ],
-    begin: Alignment.topLeft,
-    end: Alignment.bottomRight,
-  );
+  static LinearGradient get cardDarkGradient => const LinearGradient(
+        colors: [Color(0xFFFFFFFF), Color(0xFFFAF9F6)],
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+      );
 
-  // Shadows
+  // Soft Paper Shadows
   static List<BoxShadow> get primaryShadow => [
-    BoxShadow(
-      color: primary.withValues(alpha: 0.35),
-      blurRadius: 28,
-      offset: const Offset(0, 10),
-    ),
-  ];
+        BoxShadow(
+          color: Colors.black.withValues(alpha: 0.08),
+          blurRadius: 20,
+          offset: const Offset(0, 8),
+        ),
+      ];
 
   static List<BoxShadow> get glowShadow => [
-    BoxShadow(
-      color: primary.withValues(alpha: 0.2),
-      blurRadius: 32,
-      spreadRadius: 2,
-    ),
-  ];
+        BoxShadow(
+          color: Colors.black.withValues(alpha: 0.05),
+          blurRadius: 16,
+          offset: const Offset(0, 4),
+        ),
+      ];
 
   static List<BoxShadow> get glassShadow => [
-    BoxShadow(
-      color: Colors.black.withValues(alpha: 0.4),
-      blurRadius: 30,
-      offset: const Offset(0, 10),
-    ),
-  ];
+        BoxShadow(
+          color: Colors.black.withValues(alpha: 0.05),
+          blurRadius: 20,
+          offset: const Offset(0, 6),
+        ),
+      ];
 }

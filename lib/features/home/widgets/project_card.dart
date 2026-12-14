@@ -52,21 +52,19 @@ class _ProjectCardState extends State<ProjectCard> {
           0.0,
         ),
         decoration: BoxDecoration(
-          color: const Color(0xFF0F172A).withValues(alpha: 0.8),
-          borderRadius: BorderRadius.circular(22),
+          color: AppColors.surface,
+          borderRadius: BorderRadius.circular(20),
           border: Border.all(
             color: _isHovered
-                ? AppColors.primary.withValues(alpha: 0.6)
-                : Colors.white.withValues(alpha: 0.08),
-            width: _isHovered ? 1.6 : 1.0,
+                ? AppColors.primary.withValues(alpha: 0.45)
+                : AppColors.glassBorder,
+            width: 1.2,
           ),
           boxShadow: [
             BoxShadow(
-              color: _isHovered
-                  ? AppColors.primary.withValues(alpha: 0.22)
-                  : Colors.black.withValues(alpha: 0.4),
-              blurRadius: _isHovered ? 28 : 16,
-              offset: const Offset(0, 8),
+              color: Colors.black.withValues(alpha: _isHovered ? 0.08 : 0.04),
+              blurRadius: _isHovered ? 22 : 12,
+              offset: const Offset(0, 6),
             ),
           ],
         ),
@@ -76,24 +74,27 @@ class _ProjectCardState extends State<ProjectCard> {
           children: [
             // Image Preview Container
             Expanded(
-              flex: 5,
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  Image.asset(
-                    widget.coverImage,
-                    fit: BoxFit.cover,
-                    errorBuilder: (context, error, stackTrace) {
-                      return Container(
-                        color: AppColors.surfaceLight,
-                        child: const Center(
-                          child: Icon(Icons.image_outlined, size: 48, color: Colors.white24),
-                        ),
-                      );
-                    },
-                  ),
+              flex: 6,
+              child: Container(
+                color: AppColors.surfaceLight,
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    Image.asset(
+                      widget.coverImage,
+                      fit: BoxFit.cover,
+                      errorBuilder: (context, error, stackTrace) {
+                        return Container(
+                          color: AppColors.surfaceLight,
+                          child: const Center(
+                            child: Icon(Icons.image_outlined,
+                                size: 48, color: Colors.black26),
+                          ),
+                        );
+                      },
+                    ),
 
-                  // Dark gradient overlay
+                  // Subtle bottom edge divider
                   DecoratedBox(
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
@@ -101,7 +102,7 @@ class _ProjectCardState extends State<ProjectCard> {
                         end: Alignment.bottomCenter,
                         colors: [
                           Colors.transparent,
-                          const Color(0xFF0F172A).withValues(alpha: 0.8),
+                          Colors.black.withValues(alpha: 0.14),
                         ],
                       ),
                     ),
@@ -113,19 +114,20 @@ class _ProjectCardState extends State<ProjectCard> {
                       top: 14,
                       left: 14,
                       child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 5),
                         decoration: BoxDecoration(
-                          color: Colors.black.withValues(alpha: 0.65),
+                          color: Colors.white.withValues(alpha: 0.92),
                           borderRadius: BorderRadius.circular(20),
                           border: Border.all(
-                            color: AppColors.primary.withValues(alpha: 0.4),
+                            color: AppColors.glassBorder,
                           ),
                         ),
                         child: Text(
                           widget.category!,
                           style: AppTextStyles.labelSmall.copyWith(
-                            color: AppColors.primaryLight,
-                            fontWeight: FontWeight.w600,
+                            color: AppColors.primary,
+                            fontWeight: FontWeight.w700,
                           ),
                         ),
                       ),
@@ -141,21 +143,22 @@ class _ProjectCardState extends State<ProjectCard> {
                         child: Container(
                           padding: const EdgeInsets.all(8),
                           decoration: BoxDecoration(
-                            color: Colors.black.withValues(alpha: 0.65),
+                            color: Colors.white.withValues(alpha: 0.92),
                             shape: BoxShape.circle,
                             border: Border.all(
-                              color: Colors.white.withValues(alpha: 0.15),
+                              color: AppColors.glassBorder,
                             ),
                           ),
                           child: const FaIcon(
                             FontAwesomeIcons.arrowUpRightFromSquare,
-                            size: 13,
-                            color: Colors.white,
+                            size: 12,
+                            color: AppColors.textPrimary,
                           ),
                         ),
                       ),
                     ),
-                ],
+                  ],
+                ),
               ),
             ),
 
@@ -176,7 +179,7 @@ class _ProjectCardState extends State<ProjectCard> {
                           widget.title,
                           style: AppTextStyles.titleLarge.copyWith(
                             fontWeight: FontWeight.w700,
-                            color: Colors.white,
+                            color: AppColors.textPrimary,
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -196,7 +199,6 @@ class _ProjectCardState extends State<ProjectCard> {
                         ),
                       ],
                     ),
-
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -211,16 +213,16 @@ class _ProjectCardState extends State<ProjectCard> {
                                 vertical: 4,
                               ),
                               decoration: BoxDecoration(
-                                color: AppColors.primary.withValues(alpha: 0.1),
+                                color: AppColors.surfaceLight,
                                 borderRadius: BorderRadius.circular(8),
                                 border: Border.all(
-                                  color: AppColors.primary.withValues(alpha: 0.25),
+                                  color: AppColors.glassBorder,
                                 ),
                               ),
                               child: Text(
                                 tech,
                                 style: AppTextStyles.labelSmall.copyWith(
-                                  color: AppColors.primaryLight,
+                                  color: AppColors.textSecondary,
                                   fontSize: 11,
                                   fontWeight: FontWeight.w600,
                                 ),
@@ -242,7 +244,8 @@ class _ProjectCardState extends State<ProjectCard> {
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
                                   FaIcon(
-                                    widget.githubUrl!.contains('play.google.com')
+                                    widget.githubUrl!
+                                            .contains('play.google.com')
                                         ? FontAwesomeIcons.googlePlay
                                         : FontAwesomeIcons.github,
                                     size: 14,
@@ -250,7 +253,8 @@ class _ProjectCardState extends State<ProjectCard> {
                                   ),
                                   const SizedBox(width: 8),
                                   Text(
-                                    widget.githubUrl!.contains('play.google.com')
+                                    widget.githubUrl!
+                                            .contains('play.google.com')
                                         ? 'View on Play Store'
                                         : 'View Repository',
                                     style: AppTextStyles.labelMedium.copyWith(

@@ -136,7 +136,7 @@ class ProjectsSection extends StatelessWidget {
                 builder: (context, deviceType) {
                   final isMobile = deviceType == DeviceType.mobile;
                   final crossAxisCount = isMobile ? 1 : 2;
-                  final aspectRatio = isMobile ? 1.05 : 1.35;
+                  final aspectRatio = isMobile ? 0.95 : 1.15;
 
                   // We showcase the other 4 projects in the grid
                   final otherProjects = projects.sublist(1);
@@ -253,28 +253,19 @@ class _WaslniSpotlightCardState extends State<_WaslniSpotlightCard> {
               0.0,
             ),
             decoration: BoxDecoration(
-              gradient: LinearGradient(
-                colors: [
-                  const Color(0xFF0F172A).withValues(alpha: 0.95),
-                  const Color(0xFF162033).withValues(alpha: 0.95),
-                ],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
-              borderRadius: BorderRadius.circular(28),
+              color: AppColors.surface,
+              borderRadius: BorderRadius.circular(24),
               border: Border.all(
                 color: _isHovered
-                    ? AppColors.primary.withValues(alpha: 0.65)
-                    : Colors.white.withValues(alpha: 0.12),
-                width: 1.5,
+                    ? AppColors.primary.withValues(alpha: 0.45)
+                    : AppColors.glassBorder,
+                width: 1.2,
               ),
               boxShadow: [
                 BoxShadow(
-                  color: _isHovered
-                      ? AppColors.primary.withValues(alpha: 0.25)
-                      : Colors.black.withValues(alpha: 0.5),
-                  blurRadius: _isHovered ? 40 : 25,
-                  offset: const Offset(0, 12),
+                  color: Colors.black.withValues(alpha: _isHovered ? 0.08 : 0.04),
+                  blurRadius: _isHovered ? 28 : 18,
+                  offset: const Offset(0, 8),
                 ),
               ],
             ),
@@ -315,28 +306,25 @@ class _WaslniSpotlightCardState extends State<_WaslniSpotlightCard> {
       children: [
         // Flagship Pill Badge
         Container(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
           decoration: BoxDecoration(
-            gradient: AppColors.primaryGradient,
+            color: AppColors.primary.withValues(alpha: 0.08),
             borderRadius: BorderRadius.circular(20),
-            boxShadow: [
-              BoxShadow(
-                color: AppColors.primary.withValues(alpha: 0.35),
-                blurRadius: 12,
-              ),
-            ],
+            border: Border.all(
+              color: AppColors.primary.withValues(alpha: 0.2),
+            ),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: const [
-              Icon(Icons.stars_rounded, size: 16, color: Color(0xFF070B14)),
+              Icon(Icons.stars_rounded, size: 15, color: AppColors.primary),
               SizedBox(width: 6),
               Text(
                 'FEATURED FLAGSHIP PLATFORM',
                 style: TextStyle(
-                  color: Color(0xFF070B14),
+                  color: AppColors.primary,
                   fontSize: 11,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w700,
                   letterSpacing: 0.8,
                 ),
               ),
@@ -351,7 +339,7 @@ class _WaslniSpotlightCardState extends State<_WaslniSpotlightCard> {
           'Waslni — Smart Ride-Hailing & Carpooling',
           style: AppTextStyles.headlineMedium.copyWith(
             fontWeight: FontWeight.w800,
-            color: Colors.white,
+            color: AppColors.textPrimary,
           ),
         ),
 
@@ -412,16 +400,16 @@ class _WaslniSpotlightCardState extends State<_WaslniSpotlightCard> {
             return Container(
               padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 5),
               decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: 0.06),
+                color: AppColors.surfaceLight,
                 borderRadius: BorderRadius.circular(8),
                 border: Border.all(
-                  color: Colors.white.withValues(alpha: 0.12),
+                  color: AppColors.glassBorder,
                 ),
               ),
               child: Text(
                 tech,
                 style: AppTextStyles.labelSmall.copyWith(
-                  color: AppColors.primaryLight,
+                  color: AppColors.textSecondary,
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -438,7 +426,7 @@ class _WaslniSpotlightCardState extends State<_WaslniSpotlightCard> {
           label: const Text('View Full Repository & Architecture'),
           style: ElevatedButton.styleFrom(
             backgroundColor: AppColors.primary,
-            foregroundColor: const Color(0xFF070B14),
+            foregroundColor: Colors.white,
             padding: const EdgeInsets.symmetric(horizontal: 26, vertical: 16),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(14),
@@ -473,7 +461,7 @@ class _WaslniSpotlightCardState extends State<_WaslniSpotlightCard> {
               text: '$title — ',
               style: AppTextStyles.bodySmall.copyWith(
                 fontWeight: FontWeight.w700,
-                color: Colors.white,
+                color: AppColors.textPrimary,
               ),
               children: [
                 TextSpan(
@@ -494,16 +482,16 @@ class _WaslniSpotlightCardState extends State<_WaslniSpotlightCard> {
   Widget _buildImagePreview() {
     return Container(
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(18),
         border: Border.all(
-          color: Colors.white.withValues(alpha: 0.1),
+          color: AppColors.glassBorder,
           width: 1,
         ),
         boxShadow: [
           BoxShadow(
-            color: AppColors.primary.withValues(alpha: 0.15),
-            blurRadius: 30,
-            spreadRadius: 2,
+            color: Colors.black.withValues(alpha: 0.08),
+            blurRadius: 20,
+            offset: const Offset(0, 8),
           ),
         ],
       ),

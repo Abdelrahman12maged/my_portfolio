@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -25,14 +24,13 @@ class _HeroSectionState extends State<HeroSection>
   late Animation<Offset> _slideAnimation;
 
   late AnimationController _pulseController;
-  late AnimationController _rotateController;
 
   @override
   void initState() {
     super.initState();
 
     _entranceController = AnimationController(
-      duration: const Duration(milliseconds: 1200),
+      duration: const Duration(milliseconds: 900),
       vsync: this,
     );
 
@@ -42,7 +40,7 @@ class _HeroSectionState extends State<HeroSection>
     );
 
     _slideAnimation = Tween<Offset>(
-      begin: const Offset(0, 0.12),
+      begin: const Offset(0, 0.08),
       end: Offset.zero,
     ).animate(
       CurvedAnimation(parent: _entranceController, curve: Curves.easeOutCubic),
@@ -53,11 +51,6 @@ class _HeroSectionState extends State<HeroSection>
       vsync: this,
     )..repeat(reverse: true);
 
-    _rotateController = AnimationController(
-      duration: const Duration(seconds: 20),
-      vsync: this,
-    )..repeat();
-
     _entranceController.forward();
   }
 
@@ -65,7 +58,6 @@ class _HeroSectionState extends State<HeroSection>
   void dispose() {
     _entranceController.dispose();
     _pulseController.dispose();
-    _rotateController.dispose();
     super.dispose();
   }
 
@@ -104,7 +96,9 @@ class _HeroSectionState extends State<HeroSection>
                         Row(
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
-                            Expanded(child: _buildTextContent(context, isDesktop: true)),
+                            Expanded(
+                                child: _buildTextContent(context,
+                                    isDesktop: true)),
                             const SizedBox(width: AppSpacing.xxxl),
                             _buildVisualAvatar(size: 330),
                           ],
@@ -155,18 +149,13 @@ class _HeroSectionState extends State<HeroSection>
         ),
         const SizedBox(height: AppSpacing.xs),
 
-        // Name with modern typography
-        ShaderMask(
-          shaderCallback: (bounds) => AppColors.heroTextGradient.createShader(
-            Rect.fromLTWH(0, 0, bounds.width, bounds.height),
-          ),
-          child: Text(
-            'Abdelrahman Abdelmaged',
-            style: isDesktop
-                ? AppTextStyles.displayMedium
-                : AppTextStyles.displaySmall,
-            textAlign: isDesktop ? TextAlign.start : TextAlign.center,
-          ),
+        // Name with clean editorial typography
+        Text(
+          'Abdelrahman Abdelmaged',
+          style: isDesktop
+              ? AppTextStyles.displayMedium
+              : AppTextStyles.displaySmall,
+          textAlign: isDesktop ? TextAlign.start : TextAlign.center,
         ),
 
         const SizedBox(height: AppSpacing.sm),
@@ -229,7 +218,8 @@ class _HeroSectionState extends State<HeroSection>
             _HeroSocialIcon(
               icon: FontAwesomeIcons.linkedinIn,
               tooltip: 'LinkedIn',
-              url: 'https://www.linkedin.com/in/abdelrahman-abdelmaged-b09356249/',
+              url:
+                  'https://www.linkedin.com/in/abdelrahman-abdelmaged-b09356249/',
             ),
             const SizedBox(width: AppSpacing.md),
             _HeroSocialIcon(
@@ -253,35 +243,27 @@ class _HeroSectionState extends State<HeroSection>
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
       decoration: BoxDecoration(
-        color: AppColors.accentEmerald.withValues(alpha: 0.1),
+        color: AppColors.surface,
         borderRadius: BorderRadius.circular(30),
         border: Border.all(
-          color: AppColors.accentEmerald.withValues(alpha: 0.35),
+          color: AppColors.glassBorder,
           width: 1,
         ),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          // Glowing Pulse Dot
           AnimatedBuilder(
             animation: _pulseController,
             builder: (context, child) {
               return Container(
-                width: 9,
-                height: 9,
+                width: 8,
+                height: 8,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: AppColors.accentEmerald,
-                  boxShadow: [
-                    BoxShadow(
-                      color: AppColors.accentEmerald.withValues(
-                        alpha: 0.4 + (_pulseController.value * 0.5),
-                      ),
-                      blurRadius: 10 + (_pulseController.value * 6),
-                      spreadRadius: 2,
-                    ),
-                  ],
+                  color: AppColors.accentEmerald.withValues(
+                    alpha: 0.65 + (_pulseController.value * 0.35),
+                  ),
                 ),
               );
             },
@@ -290,8 +272,8 @@ class _HeroSectionState extends State<HeroSection>
           Text(
             'Available for Full-time & Freelance Roles',
             style: AppTextStyles.labelMedium.copyWith(
-              color: AppColors.accentEmerald,
-              fontWeight: FontWeight.w700,
+              color: AppColors.textSecondary,
+              fontWeight: FontWeight.w600,
             ),
           ),
         ],
@@ -300,155 +282,71 @@ class _HeroSectionState extends State<HeroSection>
   }
 
   Widget _buildVisualAvatar({required double size}) {
-    final orbitRadius = (size / 2) + 40.0;
-    final totalContainerSize = (orbitRadius + 48.0) * 2;
-
-    final chips = [
-      {
-        'icon': FontAwesomeIcons.flutter,
-        'label': 'Flutter',
-        'color': AppColors.primary,
-      },
-      {
-        'icon': FontAwesomeIcons.code,
-        'label': 'Dart',
-        'color': AppColors.accentIndigo,
-      },
-      {
-        'icon': FontAwesomeIcons.fire,
-        'label': 'Firebase',
-        'color': AppColors.accentAmber,
-      },
-      {
-        'icon': FontAwesomeIcons.layerGroup,
-        'label': 'Clean Arch',
-        'color': AppColors.accentEmerald,
-      },
-    ];
-
-    return FittedBox(
-      fit: BoxFit.scaleDown,
-      child: SizedBox(
-        width: totalContainerSize,
-        height: totalContainerSize,
-        child: Stack(
-          alignment: Alignment.center,
-          children: [
-            // Faint Orbit Path Circle
-            Container(
-              width: orbitRadius * 2,
-              height: orbitRadius * 2,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                border: Border.all(
-                  color: Colors.white.withValues(alpha: 0.08),
-                  width: 1.2,
-                ),
-              ),
-            ),
-
-            // Rotating ambient gradient ring
-            RotationTransition(
-              turns: _rotateController,
-              child: Container(
-                width: size + 16,
-                height: size + 16,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  gradient: SweepGradient(
-                    colors: [
-                      AppColors.primary.withValues(alpha: 0.8),
-                      AppColors.accentIndigo.withValues(alpha: 0.6),
-                      AppColors.accentViolet.withValues(alpha: 0.8),
-                      AppColors.primary.withValues(alpha: 0.8),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-
-            // Inner Dark Frame
-            Container(
-              width: size + 6,
-              height: size + 6,
-              decoration: const BoxDecoration(
-                shape: BoxShape.circle,
-                color: AppColors.background,
-              ),
-            ),
-
-            // Main Profile Image Container
-            Container(
-              width: size,
-              height: size,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: AppColors.surface,
-                image: const DecorationImage(
-                  image: AssetImage('assets/imageprofile.png'),
-                  fit: BoxFit.cover,
-                ),
-                boxShadow: [
-                  BoxShadow(
-                    color: AppColors.primary.withValues(alpha: 0.25),
-                    blurRadius: 36,
-                    spreadRadius: 2,
-                  ),
-                ],
-              ),
-            ),
-
-            // 4 Orbiting Tech Chips (revolving around the avatar in a circle)
-            ...List.generate(chips.length, (index) {
-              final chip = chips[index];
-              return AnimatedBuilder(
-                animation: _rotateController,
-                builder: (context, child) {
-                  final angle = (_rotateController.value * 2 * math.pi) +
-                      (index * (math.pi / 2));
-                  final dx = orbitRadius * math.cos(angle);
-                  final dy = orbitRadius * math.sin(angle);
-
-                  return Transform.translate(
-                    offset: Offset(dx, dy),
-                    child: _FloatingChip(
-                      icon: chip['icon'] as IconData,
-                      label: chip['label'] as String,
-                      accentColor: chip['color'] as Color,
-                    ),
-                  );
-                },
-              );
-            }),
-          ],
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: AppColors.surface,
+        border: Border.all(
+          color: AppColors.glassBorder,
+          width: 2,
         ),
+        image: const DecorationImage(
+          image: AssetImage('assets/imageprofile.png'),
+          fit: BoxFit.cover,
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.08),
+            blurRadius: 28,
+            offset: const Offset(0, 12),
+          ),
+        ],
       ),
     );
   }
 
-  Widget _buildImpactStatsRibbon(BuildContext context, {required bool isDesktop}) {
+  Widget _buildImpactStatsRibbon(BuildContext context,
+      {required bool isDesktop}) {
     final stats = [
-      {'value': '5+', 'label': 'Production Projects', 'icon': FontAwesomeIcons.folderTree},
-      {'value': 'Clean Arch', 'label': 'BLoC & Testable Design', 'icon': FontAwesomeIcons.cubes},
-      {'value': '1,000+', 'label': 'Active Users Impacted', 'icon': FontAwesomeIcons.users},
-      {'value': 'Assiut Univ', 'label': 'CS & Info Bachelor', 'icon': FontAwesomeIcons.graduationCap},
+      {
+        'value': '5+',
+        'label': 'Production Projects',
+        'icon': FontAwesomeIcons.folderTree
+      },
+      {
+        'value': 'Clean Arch',
+        'label': 'BLoC & Testable Design',
+        'icon': FontAwesomeIcons.cubes
+      },
+      {
+        'value': '1,000+',
+        'label': 'Active Users Impacted',
+        'icon': FontAwesomeIcons.users
+      },
+      {
+        'value': 'Assiut Univ',
+        'label': 'CS & Info Bachelor',
+        'icon': FontAwesomeIcons.graduationCap
+      },
     ];
 
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
       decoration: BoxDecoration(
-        color: AppColors.surface.withValues(alpha: 0.65),
-        borderRadius: BorderRadius.circular(24),
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(20),
         border: Border.all(
-          color: Colors.white.withValues(alpha: 0.08),
-          width: 1.2,
+          color: AppColors.glassBorder,
+          width: 1,
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.3),
-            blurRadius: 24,
-            offset: const Offset(0, 8),
+            color: Colors.black.withValues(alpha: 0.04),
+            blurRadius: 18,
+            offset: const Offset(0, 6),
           ),
         ],
       ),
@@ -465,7 +363,7 @@ class _HeroSectionState extends State<HeroSection>
                         margin: const EdgeInsets.only(left: 36),
                         height: 40,
                         width: 1,
-                        color: Colors.white.withValues(alpha: 0.08),
+                        color: AppColors.glassBorder,
                       ),
                   ],
                 );
@@ -508,7 +406,7 @@ class _HeroSectionState extends State<HeroSection>
               item['value'] as String,
               style: AppTextStyles.headlineSmall.copyWith(
                 fontWeight: FontWeight.w800,
-                color: Colors.white,
+                color: AppColors.textPrimary,
               ),
             ),
             Text(
@@ -539,7 +437,6 @@ class _RoleRotatorState extends State<_RoleRotator> {
     'Clean Architecture Specialist',
     'Mobile Solutions Architect',
     'Google Maps & GPS Telemetry Pro',
-    
   ];
 
   int _currentIndex = 0;
@@ -597,54 +494,6 @@ class _RoleRotatorState extends State<_RoleRotator> {
   }
 }
 
-class _FloatingChip extends StatelessWidget {
-  final IconData icon;
-  final String label;
-  final Color accentColor;
-
-  const _FloatingChip({
-    required this.icon,
-    required this.label,
-    required this.accentColor,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-      decoration: BoxDecoration(
-        color: const Color(0xFF0F172A).withValues(alpha: 0.9),
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: accentColor.withValues(alpha: 0.5),
-          width: 1.2,
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: accentColor.withValues(alpha: 0.25),
-            blurRadius: 16,
-            spreadRadius: 1,
-          ),
-        ],
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          FaIcon(icon, color: accentColor, size: 13),
-          const SizedBox(width: 6),
-          Text(
-            label,
-            style: AppTextStyles.labelSmall.copyWith(
-              color: Colors.white,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
 class _GlowingCtaButton extends StatefulWidget {
   final String label;
   final IconData icon;
@@ -681,13 +530,13 @@ class _GlowingCtaButtonState extends State<_GlowingCtaButton> {
           ),
           padding: const EdgeInsets.symmetric(horizontal: 26, vertical: 16),
           decoration: BoxDecoration(
-            gradient: AppColors.primaryGradient,
-            borderRadius: BorderRadius.circular(16),
+            color: _isHovered ? AppColors.primaryDark : AppColors.primary,
+            borderRadius: BorderRadius.circular(14),
             boxShadow: [
               BoxShadow(
-                color: AppColors.primary.withValues(alpha: _isHovered ? 0.55 : 0.3),
-                blurRadius: _isHovered ? 24 : 14,
-                offset: const Offset(0, 6),
+                color: Colors.black.withValues(alpha: _isHovered ? 0.14 : 0.08),
+                blurRadius: _isHovered ? 16 : 10,
+                offset: const Offset(0, 4),
               ),
             ],
           ),
@@ -697,15 +546,15 @@ class _GlowingCtaButtonState extends State<_GlowingCtaButton> {
               Text(
                 widget.label,
                 style: AppTextStyles.button.copyWith(
-                  color: const Color(0xFF070B14),
-                  fontWeight: FontWeight.w800,
+                  color: Colors.white,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
               const SizedBox(width: 10),
               FaIcon(
                 widget.icon,
                 size: 14,
-                color: const Color(0xFF070B14),
+                color: Colors.white,
               ),
             ],
           ),
@@ -751,15 +600,11 @@ class _OutlineCtaButtonState extends State<_OutlineCtaButton> {
           ),
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
           decoration: BoxDecoration(
-            color: _isHovered
-                ? Colors.white.withValues(alpha: 0.08)
-                : Colors.white.withValues(alpha: 0.03),
-            borderRadius: BorderRadius.circular(16),
+            color: _isHovered ? AppColors.surfaceLight : AppColors.surface,
+            borderRadius: BorderRadius.circular(14),
             border: Border.all(
-              color: _isHovered
-                  ? AppColors.primary
-                  : Colors.white.withValues(alpha: 0.15),
-              width: 1.5,
+              color: _isHovered ? AppColors.primary : AppColors.glassBorder,
+              width: 1.2,
             ),
           ),
           child: Row(
@@ -768,13 +613,13 @@ class _OutlineCtaButtonState extends State<_OutlineCtaButton> {
               FaIcon(
                 widget.icon,
                 size: 15,
-                color: _isHovered ? AppColors.primary : Colors.white,
+                color: _isHovered ? AppColors.primary : AppColors.textPrimary,
               ),
               const SizedBox(width: 10),
               Text(
                 widget.label,
                 style: AppTextStyles.button.copyWith(
-                  color: _isHovered ? AppColors.primary : Colors.white,
+                  color: _isHovered ? AppColors.primary : AppColors.textPrimary,
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -830,24 +675,13 @@ class _HeroSocialIconState extends State<_HeroSocialIcon> {
             height: 44,
             decoration: BoxDecoration(
               color: _isHovered
-                  ? AppColors.primary.withValues(alpha: 0.18)
+                  ? AppColors.primary.withValues(alpha: 0.08)
                   : AppColors.surface,
               shape: BoxShape.circle,
               border: Border.all(
-                color: _isHovered
-                    ? AppColors.primary
-                    : Colors.white.withValues(alpha: 0.1),
-                width: 1.2,
+                color: _isHovered ? AppColors.primary : AppColors.glassBorder,
+                width: 1,
               ),
-              boxShadow: _isHovered
-                  ? [
-                      BoxShadow(
-                        color: AppColors.primary.withValues(alpha: 0.3),
-                        blurRadius: 14,
-                        offset: const Offset(0, 4),
-                      ),
-                    ]
-                  : [],
             ),
             child: Center(
               child: FaIcon(

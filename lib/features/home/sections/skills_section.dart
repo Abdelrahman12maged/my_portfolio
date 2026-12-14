@@ -13,7 +13,10 @@ class SkillsSection extends StatelessWidget {
     'Mobile Development': [
       {'name': 'Flutter 3.x', 'icon': FontAwesomeIcons.flutter},
       {'name': 'Dart', 'icon': FontAwesomeIcons.code},
-      {'name': 'Responsive & Adaptive UI', 'icon': FontAwesomeIcons.mobileScreen},
+      {
+        'name': 'Responsive & Adaptive UI',
+        'icon': FontAwesomeIcons.mobileScreen
+      },
       {'name': 'Localization (AR & EN)', 'icon': FontAwesomeIcons.language},
       {'name': 'Performance & Profiling', 'icon': FontAwesomeIcons.gaugeHigh},
     ],
@@ -21,22 +24,34 @@ class SkillsSection extends StatelessWidget {
       {'name': 'Clean Architecture', 'icon': FontAwesomeIcons.layerGroup},
       {'name': 'SOLID Principles', 'icon': FontAwesomeIcons.shapes},
       {'name': 'Repository Pattern', 'icon': FontAwesomeIcons.cubes},
-      {'name': 'BLoC & Cubit State Mgmt', 'icon': FontAwesomeIcons.arrowsRotate},
+      {
+        'name': 'BLoC & Cubit State Mgmt',
+        'icon': FontAwesomeIcons.arrowsRotate
+      },
       {'name': 'Dependency Injection (GetIt)', 'icon': FontAwesomeIcons.plug},
     ],
     'Backend & Cloud Services': [
       {'name': 'Firebase (Auth, Firestore)', 'icon': FontAwesomeIcons.fire},
       {'name': 'Cloud Messaging (FCM)', 'icon': FontAwesomeIcons.bell},
-      {'name': 'REST APIs & Dio Client', 'icon': FontAwesomeIcons.cloudArrowDown},
+      {
+        'name': 'REST APIs & Dio Client',
+        'icon': FontAwesomeIcons.cloudArrowDown
+      },
       {'name': 'Offline Caching (Hive)', 'icon': FontAwesomeIcons.database},
       {'name': 'JSON Serialization', 'icon': FontAwesomeIcons.fileCode},
     ],
     'Mapping & Telemetry': [
       {'name': 'Google Maps SDK', 'icon': FontAwesomeIcons.mapLocationDot},
       {'name': 'OSRM Dual Routing Engine', 'icon': FontAwesomeIcons.route},
-      {'name': 'GPS Live Coordinate Stream', 'icon': FontAwesomeIcons.locationArrow},
+      {
+        'name': 'GPS Live Coordinate Stream',
+        'icon': FontAwesomeIcons.locationArrow
+      },
       {'name': 'Automated Geofencing', 'icon': FontAwesomeIcons.crosshairs},
-      {'name': 'Platform Channels (Native SMS)', 'icon': FontAwesomeIcons.terminal},
+      {
+        'name': 'Platform Channels (Native SMS)',
+        'icon': FontAwesomeIcons.terminal
+      },
     ],
     'Tools & Workflow': [
       {'name': 'Git & GitHub', 'icon': FontAwesomeIcons.github},
@@ -47,13 +62,13 @@ class SkillsSection extends StatelessWidget {
     ],
   };
 
-  // Modern accent colors
+  // Calm editorial accent colors
   static const List<Color> _categoryColors = [
-    Color(0xFF00D2FF), // Electric Cyan
-    Color(0xFF818CF8), // Modern Indigo
-    Color(0xFF10B981), // Emerald
-    Color(0xFFF59E0B), // Amber
-    Color(0xFFA855F7), // Purple
+    Color(0xFF1F4E43), // Deep Forest Sage
+    Color(0xFF3B5B8C), // Oxford Slate Blue
+    Color(0xFF15803D), // Natural Emerald
+    Color(0xFFB45309), // Warm Ochre
+    Color(0xFF6B5B8C), // Muted Plum
   ];
 
   @override
@@ -74,12 +89,13 @@ class SkillsSection extends StatelessWidget {
               Column(
                 children: [
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
                     decoration: BoxDecoration(
-                      color: AppColors.primary.withValues(alpha: 0.1),
+                      color: AppColors.primary.withValues(alpha: 0.08),
                       borderRadius: BorderRadius.circular(20),
                       border: Border.all(
-                        color: AppColors.primary.withValues(alpha: 0.3),
+                        color: AppColors.primary.withValues(alpha: 0.2),
                       ),
                     ),
                     child: Text(
@@ -186,21 +202,19 @@ class _SkillCategoryCardState extends State<_SkillCategoryCard> {
         ),
         padding: const EdgeInsets.all(24),
         decoration: BoxDecoration(
-          color: const Color(0xFF0F172A).withValues(alpha: 0.75),
-          borderRadius: BorderRadius.circular(22),
+          color: AppColors.surface,
+          borderRadius: BorderRadius.circular(20),
           border: Border.all(
             color: _isHovered
-                ? accent.withValues(alpha: 0.6)
-                : Colors.white.withValues(alpha: 0.08),
-            width: _isHovered ? 1.5 : 1.0,
+                ? accent.withValues(alpha: 0.45)
+                : AppColors.glassBorder,
+            width: 1.2,
           ),
           boxShadow: [
             BoxShadow(
-              color: _isHovered
-                  ? accent.withValues(alpha: 0.2)
-                  : Colors.black.withValues(alpha: 0.35),
-              blurRadius: _isHovered ? 26 : 16,
-              offset: const Offset(0, 8),
+              color: Colors.black.withValues(alpha: _isHovered ? 0.07 : 0.03),
+              blurRadius: _isHovered ? 20 : 12,
+              offset: const Offset(0, 6),
             ),
           ],
         ),
@@ -225,7 +239,7 @@ class _SkillCategoryCardState extends State<_SkillCategoryCard> {
                   ),
                   child: FaIcon(
                     _getCategoryIcon(widget.category),
-                    color: _isHovered ? const Color(0xFF070B14) : accent,
+                    color: _isHovered ? Colors.white : accent,
                     size: 20,
                   ),
                 ),
@@ -235,7 +249,7 @@ class _SkillCategoryCardState extends State<_SkillCategoryCard> {
                     widget.category,
                     style: AppTextStyles.titleMedium.copyWith(
                       fontWeight: FontWeight.w700,
-                      color: Colors.white,
+                      color: AppColors.textPrimary,
                     ),
                   ),
                 ),
@@ -323,13 +337,13 @@ class _SkillChip extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
       decoration: BoxDecoration(
         color: isHovered
-            ? accentColor.withValues(alpha: 0.12)
-            : const Color(0xFF162033).withValues(alpha: 0.8),
+            ? accentColor.withValues(alpha: 0.08)
+            : AppColors.surfaceLight,
         borderRadius: BorderRadius.circular(10),
         border: Border.all(
           color: isHovered
-              ? accentColor.withValues(alpha: 0.4)
-              : Colors.white.withValues(alpha: 0.06),
+              ? accentColor.withValues(alpha: 0.35)
+              : AppColors.glassBorder,
         ),
       ),
       child: Row(
@@ -344,7 +358,7 @@ class _SkillChip extends StatelessWidget {
           Text(
             name,
             style: AppTextStyles.bodySmall.copyWith(
-              color: isHovered ? Colors.white : AppColors.textSecondary,
+              color: isHovered ? AppColors.textPrimary : AppColors.textSecondary,
               fontWeight: isHovered ? FontWeight.w600 : FontWeight.w500,
             ),
           ),

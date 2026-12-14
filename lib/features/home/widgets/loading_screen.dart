@@ -91,32 +91,20 @@ class _LoadingScreenState extends State<LoadingScreen>
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            // Animated Logo
+            // Clean Avatar
             ScaleTransition(
-              scale: Tween<double>(begin: 0.8, end: 1.2).animate(_animation),
+              scale: Tween<double>(begin: 0.96, end: 1.04).animate(_animation),
               child: Container(
-                width: 100,
-                height: 100,
+                width: 96,
+                height: 96,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  gradient: AppColors.primaryGradient,
-                  boxShadow: [
-                    BoxShadow(
-                      color: AppColors.primary.withValues(alpha: 0.4),
-                      blurRadius: 30,
-                      spreadRadius: 5,
-                    ),
-                  ],
-                ),
-                padding: const EdgeInsets.all(4),
-                child: Container(
-                  decoration: const BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: AppColors.surface,
-                    image: DecorationImage(
-                      image: AssetImage('assets/imageprofile.png'),
-                      fit: BoxFit.fill,
-                    ),
+                  color: AppColors.surface,
+                  border: Border.all(color: AppColors.glassBorder, width: 1.5),
+                  boxShadow: AppColors.primaryShadow,
+                  image: const DecorationImage(
+                    image: AssetImage('assets/imageprofile.png'),
+                    fit: BoxFit.cover,
                   ),
                 ),
               ),

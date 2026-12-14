@@ -14,7 +14,7 @@ class PortfolioApp extends StatelessWidget {
     return MaterialApp(
       title: 'Abdelrahman Abdelmaged - Flutter Developer',
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.darkTheme,
+      theme: AppTheme.lightTheme,
       home: const LoadingScreen(),
     );
   }

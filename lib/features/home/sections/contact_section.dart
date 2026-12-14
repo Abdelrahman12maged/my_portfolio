@@ -27,7 +27,8 @@ class ContactSection extends StatelessWidget {
               Column(
                 children: [
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
                     decoration: BoxDecoration(
                       color: AppColors.primary.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(20),
@@ -101,7 +102,7 @@ class ContactSection extends StatelessWidget {
                       title: 'GitHub Repositories',
                       value: 'Abdelrahman12maged',
                       url: 'https://github.com/Abdelrahman12maged',
-                      accentColor: Colors.white70,
+                      accentColor: AppColors.textPrimary,
                     ),
                   ];
 
@@ -146,7 +147,7 @@ class ContactSection extends StatelessWidget {
                 decoration: BoxDecoration(
                   border: Border(
                     top: BorderSide(
-                      color: Colors.white.withValues(alpha: 0.08),
+                      color: AppColors.glassBorder,
                       width: 1,
                     ),
                   ),
@@ -174,7 +175,7 @@ class ContactSection extends StatelessWidget {
                         Text(
                           'Engineered with Flutter',
                           style: AppTextStyles.labelSmall.copyWith(
-                            color: AppColors.primaryLight,
+                            color: AppColors.primary,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
@@ -262,21 +263,19 @@ class _ModernContactCardState extends State<_ModernContactCard> {
           ),
           padding: const EdgeInsets.all(22),
           decoration: BoxDecoration(
-            color: const Color(0xFF0F172A).withValues(alpha: 0.75),
+            color: AppColors.surface,
             borderRadius: BorderRadius.circular(20),
             border: Border.all(
               color: _isHovered
-                  ? accent.withValues(alpha: 0.6)
-                  : Colors.white.withValues(alpha: 0.08),
-              width: _isHovered ? 1.5 : 1.0,
+                  ? accent.withValues(alpha: 0.45)
+                  : AppColors.glassBorder,
+              width: 1.2,
             ),
             boxShadow: [
               BoxShadow(
-                color: _isHovered
-                    ? accent.withValues(alpha: 0.2)
-                    : Colors.black.withValues(alpha: 0.3),
-                blurRadius: _isHovered ? 24 : 14,
-                offset: const Offset(0, 8),
+                color: Colors.black.withValues(alpha: _isHovered ? 0.07 : 0.03),
+                blurRadius: _isHovered ? 20 : 12,
+                offset: const Offset(0, 6),
               ),
             ],
           ),
@@ -299,7 +298,7 @@ class _ModernContactCardState extends State<_ModernContactCard> {
                 child: Center(
                   child: FaIcon(
                     widget.data.icon,
-                    color: _isHovered ? const Color(0xFF070B14) : accent,
+                    color: _isHovered ? Colors.white : accent,
                     size: 22,
                   ),
                 ),
@@ -322,7 +321,7 @@ class _ModernContactCardState extends State<_ModernContactCard> {
                     Text(
                       widget.data.value,
                       style: AppTextStyles.bodyMedium.copyWith(
-                        color: _isHovered ? Colors.white : AppColors.textPrimary,
+                        color: AppColors.textPrimary,
                         fontWeight: FontWeight.w600,
                       ),
                       maxLines: 1,

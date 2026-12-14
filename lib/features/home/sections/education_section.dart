@@ -25,7 +25,8 @@ class EducationSection extends StatelessWidget {
               Column(
                 children: [
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
                     decoration: BoxDecoration(
                       color: AppColors.primary.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(20),
@@ -69,26 +70,13 @@ class EducationSection extends StatelessWidget {
                   return Container(
                     padding: EdgeInsets.all(isMobile ? 24 : 36),
                     decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        colors: [
-                          const Color(0xFF0F172A).withValues(alpha: 0.85),
-                          const Color(0xFF162033).withValues(alpha: 0.85),
-                        ],
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                      ),
-                      borderRadius: BorderRadius.circular(26),
+                      color: AppColors.surface,
+                      borderRadius: BorderRadius.circular(24),
                       border: Border.all(
-                        color: Colors.white.withValues(alpha: 0.08),
-                        width: 1.2,
+                        color: AppColors.glassBorder,
+                        width: 1,
                       ),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.4),
-                          blurRadius: 28,
-                          offset: const Offset(0, 10),
-                        ),
-                      ],
+                      boxShadow: AppColors.glassShadow,
                     ),
                     child: isMobile
                         ? Column(
@@ -119,24 +107,20 @@ class EducationSection extends StatelessWidget {
 
   Widget _buildGradIcon() {
     return Container(
-      width: 76,
-      height: 76,
+      width: 72,
+      height: 72,
       decoration: BoxDecoration(
-        gradient: AppColors.primaryGradient,
-        borderRadius: BorderRadius.circular(20),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.primary.withValues(alpha: 0.35),
-            blurRadius: 20,
-            offset: const Offset(0, 6),
-          ),
-        ],
+        color: AppColors.primary.withValues(alpha: 0.1),
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(
+          color: AppColors.primary.withValues(alpha: 0.25),
+        ),
       ),
       child: const Center(
         child: FaIcon(
           FontAwesomeIcons.graduationCap,
-          color: Color(0xFF070B14),
-          size: 32,
+          color: AppColors.primary,
+          size: 28,
         ),
       ),
     );
@@ -155,7 +139,7 @@ class EducationSection extends StatelessWidget {
                 'Bachelor of Computers and Information',
                 style: AppTextStyles.headlineSmall.copyWith(
                   fontWeight: FontWeight.w700,
-                  color: Colors.white,
+                  color: AppColors.textPrimary,
                 ),
               ),
             ),
@@ -227,16 +211,16 @@ class EducationSection extends StatelessWidget {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
               decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: 0.05),
+                color: AppColors.surfaceLight,
                 borderRadius: BorderRadius.circular(8),
                 border: Border.all(
-                  color: Colors.white.withValues(alpha: 0.1),
+                  color: AppColors.glassBorder,
                 ),
               ),
               child: Text(
                 'Computer Science Major',
                 style: AppTextStyles.labelMedium.copyWith(
-                  color: Colors.white70,
+                  color: AppColors.textSecondary,
                   fontWeight: FontWeight.w600,
                 ),
               ),

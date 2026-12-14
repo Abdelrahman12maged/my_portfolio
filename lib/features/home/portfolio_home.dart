@@ -31,10 +31,29 @@ class _PortfolioHomeState extends State<PortfolioHome> {
 
   void _onScroll() {
     final offset = _scrollController.offset;
-    if (offset > 400 && !_showBackToTop) {
-      setState(() => _showBackToTop = true);
-    } else if (offset <= 400 && _showBackToTop) {
-      setState(() => _showBackToTop = false);
+    final showBtn = offset > 400;
+    int activeIndex = _currentSection;
+
+    // Determine which section is currently closest to the top of the viewport
+    for (int i = _sectionKeys.length - 1; i >= 0; i--) {
+      final ctx = _sectionKeys[i].currentContext;
+      if (ctx != null) {
+        final box = ctx.findRenderObject() as RenderBox?;
+        if (box != null && box.hasSize) {
+          final dy = box.localToGlobal(Offset.zero).dy;
+          if (dy <= 180) {
+            activeIndex = i;
+            break;
+          }
+        }
+      }
+    }
+
+    if (showBtn != _showBackToTop || activeIndex != _currentSection) {
+      setState(() {
+        _showBackToTop = showBtn;
+        _currentSection = activeIndex;
+      });
     }
   }
 
@@ -53,6 +72,7 @@ class _PortfolioHomeState extends State<PortfolioHome> {
         context,
         duration: const Duration(milliseconds: 750),
         curve: Curves.easeInOutCubic,
+        alignment: 0.08,
       );
       setState(() {
         _currentSection = index;
@@ -84,72 +104,18 @@ class _PortfolioHomeState extends State<PortfolioHome> {
       floatingActionButton: _showBackToTop
           ? FloatingActionButton.small(
               onPressed: _scrollToTop,
-              backgroundColor: AppColors.primary,
-              foregroundColor: const Color(0xFF070B14),
-              elevation: 4,
+              backgroundColor: AppColors.textPrimary,
+              foregroundColor: Colors.white,
+              elevation: 2,
               tooltip: 'Back to top',
               child: const Icon(Icons.arrow_upward_rounded, size: 18),
             )
           : null,
       body: Stack(
         children: [
-          // Background Atmospheric Mesh Lighting
-          Positioned(
-            top: -150,
-            left: -150,
-            child: Container(
-              width: 500,
-              height: 500,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                gradient: RadialGradient(
-                  colors: [
-                    AppColors.primary.withValues(alpha: 0.12),
-                    Colors.transparent,
-                  ],
-                ),
-              ),
-            ),
-          ),
-          Positioned(
-            top: 400,
-            right: -200,
-            child: Container(
-              width: 600,
-              height: 600,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                gradient: RadialGradient(
-                  colors: [
-                    AppColors.accentIndigo.withValues(alpha: 0.1),
-                    Colors.transparent,
-                  ],
-                ),
-              ),
-            ),
-          ),
-          Positioned(
-            bottom: 200,
-            left: -100,
-            child: Container(
-              width: 500,
-              height: 500,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                gradient: RadialGradient(
-                  colors: [
-                    AppColors.accentViolet.withValues(alpha: 0.08),
-                    Colors.transparent,
-                  ],
-                ),
-              ),
-            ),
-          ),
-
-          // Main scrollable content
           CustomScrollView(
-            controller: _scrollController,
-            slivers: [
+        controller: _scrollController,
+        slivers: [
               // Mobile Top Navigation Bar
               if (isMobile)
                 SliverToBoxAdapter(

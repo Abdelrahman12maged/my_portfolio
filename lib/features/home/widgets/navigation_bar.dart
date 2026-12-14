@@ -67,22 +67,17 @@ class PortfolioNavigationBar extends StatelessWidget {
                     vertical: 10,
                   ),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF0F172A).withValues(alpha: 0.75),
+                    color: AppColors.surface.withValues(alpha: 0.94),
                     borderRadius: BorderRadius.circular(28),
                     border: Border.all(
-                      color: Colors.white.withValues(alpha: 0.1),
-                      width: 1.2,
+                      color: AppColors.glassBorder,
+                      width: 1,
                     ),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.35),
-                        blurRadius: 30,
-                        offset: const Offset(0, 10),
-                      ),
-                      BoxShadow(
-                        color: AppColors.primary.withValues(alpha: 0.08),
-                        blurRadius: 20,
-                        spreadRadius: 1,
+                        color: Colors.black.withValues(alpha: 0.06),
+                        blurRadius: 24,
+                        offset: const Offset(0, 8),
                       ),
                     ],
                   ),
@@ -98,22 +93,16 @@ class PortfolioNavigationBar extends StatelessWidget {
                               width: 38,
                               height: 38,
                               decoration: BoxDecoration(
-                                gradient: AppColors.primaryGradient,
+                                color: AppColors.primary,
                                 borderRadius: BorderRadius.circular(10),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: AppColors.primary.withValues(alpha: 0.4),
-                                    blurRadius: 12,
-                                  ),
-                                ],
                               ),
                               child: const Center(
                                 child: Text(
                                   'A',
                                   style: TextStyle(
-                                    color: Color(0xFF070B14),
-                                    fontWeight: FontWeight.w900,
-                                    fontSize: 20,
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.w800,
+                                    fontSize: 19,
                                     fontFamily: 'monospace',
                                   ),
                                 ),
@@ -185,12 +174,13 @@ class PortfolioNavigationBar extends StatelessWidget {
 
   Widget _buildMobileNav(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: 8),
+      padding:
+          const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: 8),
       decoration: BoxDecoration(
-        color: const Color(0xFF070B14).withValues(alpha: 0.85),
-        border: Border(
+        color: AppColors.surface.withValues(alpha: 0.94),
+        border: const Border(
           bottom: BorderSide(
-            color: Colors.white.withValues(alpha: 0.08),
+            color: AppColors.glassBorder,
             width: 1,
           ),
         ),
@@ -215,14 +205,14 @@ class PortfolioNavigationBar extends StatelessWidget {
                   width: 32,
                   height: 32,
                   decoration: BoxDecoration(
-                    gradient: AppColors.primaryGradient,
+                    color: AppColors.primary,
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: const Center(
                     child: Text(
                       'A',
                       style: TextStyle(
-                        color: Color(0xFF070B14),
+                        color: Colors.white,
                         fontWeight: FontWeight.bold,
                         fontSize: 18,
                       ),
@@ -289,17 +279,15 @@ class _DesktopNavItemState extends State<_DesktopNavItem> {
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
           decoration: BoxDecoration(
             color: active
-                ? AppColors.primary.withValues(alpha: 0.16)
+                ? AppColors.primary.withValues(alpha: 0.1)
                 : (_isHovered
-                    ? Colors.white.withValues(alpha: 0.05)
+                    ? Colors.black.withValues(alpha: 0.04)
                     : Colors.transparent),
             borderRadius: BorderRadius.circular(20),
             border: Border.all(
               color: active
-                  ? AppColors.primary.withValues(alpha: 0.5)
-                  : (_isHovered
-                      ? Colors.white.withValues(alpha: 0.1)
-                      : Colors.transparent),
+                  ? AppColors.primary.withValues(alpha: 0.25)
+                  : Colors.transparent,
               width: 1,
             ),
           ),
@@ -320,7 +308,9 @@ class _DesktopNavItemState extends State<_DesktopNavItem> {
               Text(
                 widget.label,
                 style: AppTextStyles.labelLarge.copyWith(
-                  color: highlight ? AppColors.textPrimary : AppColors.textSecondary,
+                  color: highlight
+                      ? AppColors.textPrimary
+                      : AppColors.textSecondary,
                   fontWeight: active ? FontWeight.w700 : FontWeight.w500,
                 ),
               ),
@@ -362,24 +352,15 @@ class _NavActionButtonState extends State<_NavActionButton> {
           duration: const Duration(milliseconds: 200),
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           decoration: BoxDecoration(
-            gradient: _isHovered
-                ? AppColors.primaryGradient
-                : null,
-            color: _isHovered ? null : AppColors.primary.withValues(alpha: 0.12),
+            color: _isHovered
+                ? AppColors.primary
+                : AppColors.primary.withValues(alpha: 0.08),
             borderRadius: BorderRadius.circular(20),
             border: Border.all(
-              color: AppColors.primary.withValues(alpha: _isHovered ? 0.8 : 0.4),
-              width: 1.2,
+              color:
+                  AppColors.primary.withValues(alpha: _isHovered ? 1.0 : 0.3),
+              width: 1,
             ),
-            boxShadow: _isHovered
-                ? [
-                    BoxShadow(
-                      color: AppColors.primary.withValues(alpha: 0.35),
-                      blurRadius: 14,
-                      offset: const Offset(0, 4),
-                    ),
-                  ]
-                : [],
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -387,13 +368,13 @@ class _NavActionButtonState extends State<_NavActionButton> {
               FaIcon(
                 widget.icon,
                 size: 13,
-                color: _isHovered ? const Color(0xFF070B14) : AppColors.primary,
+                color: _isHovered ? Colors.white : AppColors.primary,
               ),
               const SizedBox(width: 8),
               Text(
                 widget.label,
                 style: AppTextStyles.labelLarge.copyWith(
-                  color: _isHovered ? const Color(0xFF070B14) : AppColors.primary,
+                  color: _isHovered ? Colors.white : AppColors.primary,
                   fontWeight: FontWeight.w700,
                 ),
               ),
@@ -435,7 +416,7 @@ class MobileDrawer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Drawer(
-      backgroundColor: const Color(0xFF0B1120),
+      backgroundColor: AppColors.background,
       child: SafeArea(
         child: Column(
           children: [
@@ -451,15 +432,9 @@ class MobileDrawer extends StatelessWidget {
                     height: 88,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      gradient: AppColors.primaryGradient,
-                      boxShadow: [
-                        BoxShadow(
-                          color: AppColors.primary.withValues(alpha: 0.3),
-                          blurRadius: 20,
-                        ),
-                      ],
+                      border:
+                          Border.all(color: AppColors.glassBorder, width: 2),
                     ),
-                    padding: const EdgeInsets.all(3),
                     child: Container(
                       decoration: const BoxDecoration(
                         shape: BoxShape.circle,
@@ -481,7 +456,8 @@ class MobileDrawer extends StatelessWidget {
                   ),
                   const SizedBox(height: 4),
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                     decoration: BoxDecoration(
                       color: AppColors.primary.withValues(alpha: 0.12),
                       borderRadius: BorderRadius.circular(12),
@@ -502,12 +478,13 @@ class MobileDrawer extends StatelessWidget {
             ),
 
             const SizedBox(height: AppSpacing.xl),
-            Divider(color: Colors.white.withValues(alpha: 0.08)),
+            Divider(color: AppColors.glassBorder),
 
             // Navigation items
             Expanded(
               child: ListView.builder(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                 itemCount: _navItems.length,
                 itemBuilder: (context, index) {
                   final isActive = currentIndex == index;
@@ -519,14 +496,19 @@ class MobileDrawer extends StatelessWidget {
                       ),
                       leading: FaIcon(
                         _navIcons[index],
-                        color: isActive ? AppColors.primary : AppColors.textSecondary,
+                        color: isActive
+                            ? AppColors.primary
+                            : AppColors.textSecondary,
                         size: 18,
                       ),
                       title: Text(
                         _navItems[index],
                         style: AppTextStyles.bodyMedium.copyWith(
-                          color: isActive ? AppColors.primary : AppColors.textPrimary,
-                          fontWeight: isActive ? FontWeight.w700 : FontWeight.w500,
+                          color: isActive
+                              ? AppColors.primary
+                              : AppColors.textPrimary,
+                          fontWeight:
+                              isActive ? FontWeight.w700 : FontWeight.w500,
                         ),
                       ),
                       trailing: isActive
@@ -593,9 +575,9 @@ class MobileDrawer extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(10),
         decoration: BoxDecoration(
-          color: Colors.white.withValues(alpha: 0.05),
+          color: AppColors.surface,
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
+          border: Border.all(color: AppColors.glassBorder),
         ),
         child: FaIcon(icon, size: 16, color: AppColors.textSecondary),
       ),
