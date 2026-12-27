@@ -11,23 +11,8 @@ import '../widgets/project_card.dart';
 class ProjectsSection extends StatelessWidget {
   const ProjectsSection({super.key});
 
-  // Project data for secondary grid
+  // Project data (index 0 = Flagship Spotlight; index 1..N = Secondary Grid)
   static const List<Map<String, dynamic>> projects = [
-    {
-      'title': 'Waslni',
-      'description':
-          'Smart ride-hailing and carpooling platform featuring dynamic fare bidding, 3D turn-by-turn navigation, sub-second GPS live tracking via Firestore, real-time in-app chat, and geofencing. Built with Clean Architecture & BLoC.',
-      'technologies': [
-        'Flutter',
-        'Clean Architecture',
-        'Bloc/Cubit',
-        'Google Maps',
-        'Firebase',
-      ],
-      'coverImage': 'assets/images/waslni/app-showcase-mockup.png',
-      'githubUrl': 'https://github.com/Abdelrahman12maged/waslni_dev',
-      'category': 'Flagship Transportation',
-    },
     {
       'title': 'Table Editor AI',
       'description':
@@ -43,6 +28,21 @@ class ProjectsSection extends StatelessWidget {
       'githubUrl':
           'https://play.google.com/store/apps/details?id=com.topedit.tableeditor',
       'category': 'Google Play · AI Studio',
+    },
+    {
+      'title': 'Waslni',
+      'description':
+          'Smart ride-hailing and carpooling platform featuring dynamic fare bidding, 3D turn-by-turn navigation, sub-second GPS live tracking via Firestore, real-time in-app chat, and geofencing. Built with Clean Architecture & BLoC.',
+      'technologies': [
+        'Flutter',
+        'Clean Architecture',
+        'Bloc/Cubit',
+        'Google Maps',
+        'Firebase',
+      ],
+      'coverImage': 'assets/images/waslni/app-showcase-mockup.png',
+      'githubUrl': 'https://github.com/Abdelrahman12maged/waslni_dev',
+      'category': 'Flagship Transportation',
     },
     {
       'title': 'Tester Exchange',
@@ -130,8 +130,8 @@ class ProjectsSection extends StatelessWidget {
 
               const SizedBox(height: 50),
 
-              // 1. Waslni Spotlight Card (Flagship Highlight)
-              const _WaslniSpotlightCard(),
+              // 1. Table Editor AI Spotlight Card (Flagship Highlight)
+              const _TableEditorSpotlightCard(),
 
               const SizedBox(height: 60),
 
@@ -233,19 +233,22 @@ class ProjectsSection extends StatelessWidget {
   }
 }
 
-/// Dedicated Flagship Spotlight Card for Waslni
-class _WaslniSpotlightCard extends StatefulWidget {
-  const _WaslniSpotlightCard();
+/// Dedicated Flagship Spotlight Card for Table Editor AI
+class _TableEditorSpotlightCard extends StatefulWidget {
+  const _TableEditorSpotlightCard();
 
   @override
-  State<_WaslniSpotlightCard> createState() => _WaslniSpotlightCardState();
+  State<_TableEditorSpotlightCard> createState() =>
+      _TableEditorSpotlightCardState();
 }
 
-class _WaslniSpotlightCardState extends State<_WaslniSpotlightCard> {
+class _TableEditorSpotlightCardState extends State<_TableEditorSpotlightCard> {
   bool _isHovered = false;
 
-  Future<void> _openGithub() async {
-    final uri = Uri.parse('https://github.com/Abdelrahman12maged/waslni_dev');
+  Future<void> _openPlayStore() async {
+    final uri = Uri.parse(
+      'https://play.google.com/store/apps/details?id=com.topedit.tableeditor',
+    );
     if (await canLaunchUrl(uri)) {
       await launchUrl(uri, mode: LaunchMode.externalApplication);
     }
@@ -336,7 +339,7 @@ class _WaslniSpotlightCardState extends State<_WaslniSpotlightCard> {
               Icon(Icons.stars_rounded, size: 15, color: AppColors.primary),
               SizedBox(width: 6),
               Text(
-                'FEATURED FLAGSHIP PLATFORM',
+                'FEATURED FLAGSHIP AI STUDIO',
                 style: TextStyle(
                   color: AppColors.primary,
                   fontSize: 11,
@@ -352,7 +355,7 @@ class _WaslniSpotlightCardState extends State<_WaslniSpotlightCard> {
 
         // Title
         Text(
-          'Waslni — Smart Ride-Hailing & Carpooling',
+          'Table Editor AI — Smart Spreadsheet & Document Studio',
           style: AppTextStyles.headlineMedium.copyWith(
             fontWeight: FontWeight.w800,
             color: AppColors.textPrimary,
@@ -363,7 +366,7 @@ class _WaslniSpotlightCardState extends State<_WaslniSpotlightCard> {
 
         // Overview
         Text(
-          'An enterprise-grade, high-performance Flutter mobile application connecting passengers and drivers through on-demand taxi bidding and shared carpooling seats with sub-second GPS live telemetry.',
+          'A production-grade native Flutter studio published on Google Play, combining a high-speed mobile spreadsheet engine, an interactive AI Voice Copilot, multi-photo OCR, 1-tap Executive Dashboard reports, and 8 file converters.',
           style: AppTextStyles.bodyMedium.copyWith(
             color: AppColors.textSecondary,
             height: 1.6,
@@ -374,27 +377,27 @@ class _WaslniSpotlightCardState extends State<_WaslniSpotlightCard> {
 
         // 4 Key Highlight Bullets
         _buildHighlightItem(
-          FontAwesomeIcons.gavel,
-          'Dynamic Fare Bidding',
-          'Passengers receive competing real-time price offers from nearby drivers.',
+          FontAwesomeIcons.wandMagicSparkles,
+          'AI Assistant & Voice Copilot',
+          'Create and edit tables via text, voice commands, or scanning up to 4 paper photos into structured spreadsheets.',
         ),
         const SizedBox(height: 10),
         _buildHighlightItem(
-          FontAwesomeIcons.mapLocationDot,
-          '3D Turn-by-Turn GPS Navigation',
-          'Heading bearing camera with 0ms polyline trimming & dual OSRM fallback.',
+          FontAwesomeIcons.chartColumn,
+          '1-Tap Executive Dashboard Reports',
+          'Turn any table into an editable Free Page report with KPI cards, bar charts, and print-ready PDF/Excel export.',
         ),
         const SizedBox(height: 10),
         _buildHighlightItem(
-          FontAwesomeIcons.bolt,
-          'Sub-Second Telemetry & Chat',
-          'Low-latency Cloud Firestore vehicle broadcasting and real-time in-app chat.',
+          FontAwesomeIcons.fileExport,
+          '8-in-1 File Conversion Hub',
+          'Native Excel, CSV, PDF, and Image converters with isolate-backed parsing for massive multi-sheet workbooks.',
         ),
         const SizedBox(height: 10),
         _buildHighlightItem(
-          FontAwesomeIcons.layerGroup,
-          'Clean Architecture & BLoC',
-          'Domain/Data/Presentation separation with 100% testability and GetIt DI.',
+          FontAwesomeIcons.cloudArrowUp,
+          'Cloud Sync, AdMob & Live Admin Console',
+          'Offline-first Firestore sync, balanced AdMob monetization, and a hidden in-app Admin Console with real-time Remote Config.',
         ),
 
         const SizedBox(height: 24),
@@ -405,13 +408,13 @@ class _WaslniSpotlightCardState extends State<_WaslniSpotlightCard> {
           runSpacing: 8,
           children: [
             'Flutter 3.x',
-            'Dart',
             'Clean Architecture',
             'BLoC / Cubit',
-            'Google Maps',
             'Firebase Firestore',
-            'FCM Alerts',
-            'OSRM Fallback',
+            'Cloudflare Workers',
+            'AI Vision & Voice',
+            'Google AdMob',
+            'PDF / Excel Engine',
           ].map((tech) {
             return Container(
               padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 5),
@@ -435,11 +438,11 @@ class _WaslniSpotlightCardState extends State<_WaslniSpotlightCard> {
 
         const SizedBox(height: 28),
 
-        // GitHub CTA Button
+        // Google Play CTA Button
         ElevatedButton.icon(
-          onPressed: _openGithub,
-          icon: const FaIcon(FontAwesomeIcons.github, size: 18),
-          label: const Text('View Full Repository & Architecture'),
+          onPressed: _openPlayStore,
+          icon: const FaIcon(FontAwesomeIcons.googlePlay, size: 17),
+          label: const Text('View Live on Google Play'),
           style: ElevatedButton.styleFrom(
             backgroundColor: AppColors.primary,
             foregroundColor: Colors.white,
@@ -513,7 +516,7 @@ class _WaslniSpotlightCardState extends State<_WaslniSpotlightCard> {
       ),
       clipBehavior: Clip.antiAlias,
       child: Image.asset(
-        'assets/images/waslni/app-showcase-mockup.png',
+        'assets/images/table_editor/table_editor_showcase.png',
         fit: BoxFit.contain,
       ),
     );
