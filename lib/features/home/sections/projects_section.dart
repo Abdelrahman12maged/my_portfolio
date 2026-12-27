@@ -29,6 +29,22 @@ class ProjectsSection extends StatelessWidget {
       'category': 'Flagship Transportation',
     },
     {
+      'title': 'Table Editor AI',
+      'description':
+          'Native Flutter AI spreadsheet & document studio featuring an interactive voice assistant, paper-to-table photo OCR (up to 4 photos), 1-tap Executive Dashboard PDF/Excel reports, 8 file converters, real-time Firestore cloud sync, AdMob monetization, and a hidden in-app Admin Console.',
+      'technologies': [
+        'Flutter',
+        'Firebase',
+        'Cloudflare Workers',
+        'AI & Voice',
+        'Bloc/Cubit',
+      ],
+      'coverImage': 'assets/images/table_editor/table_editor_showcase.png',
+      'githubUrl':
+          'https://play.google.com/store/apps/details?id=com.topedit.tableeditor',
+      'category': 'Google Play · AI Studio',
+    },
+    {
       'title': 'Tester Exchange',
       'description':
           'Platform helping Android & Flutter developers pass Google Play\'s 12-tester / 14-day closed testing requirement. Features 30s real usage verification, device-bound anti-cheat, auto seat replacement, and one-click Play Console summary.',
